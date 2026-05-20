@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gangoli Clothe House - Luxury Fashion</title>
+  <style>
+    :root {
+      --ink: #171114;
+      --charcoal: #241d20;
+      --rose: #e83f8c;
+      --rose-deep: #b91663;
+      --gold: #d8a83e;
+      --cream: #fff8ef;
+      --mist: #fff0f6;
+      --sage: #7b9d8a;
+      --line: rgba(232, 63, 140, 0.18);
+      --shadow: 0 24px 60px rgba(34, 17, 24, 0.18);
+      --radius: 8px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(216, 168, 62, 0.15), transparent 36rem),
+        linear-gradient(135deg, #fffaf3 0%, #fff1f7 48%, #f4fbf7 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body.cart-open,
+    body.checkout-open {
+      overflow: hidden;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+    button {
+      border: 0;
+    }
+    img {
+      display: block;
+    }
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 168, 62, 0.45);
+      background: rgba(255, 248, 239, 0.76);
+      color: #735316;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color: white;
+      box-shadow: 0 14px 28px rgba(232, 63, 140, 0.25);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f5cf73, var(--gold));
+      color: #2a1f0c;
+      box-shadow: 0 14px 28px rgba(216, 168, 62, 0.24);
+    }
+    .btn-soft {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .btn-danger {
+      background: #e3344f;
+      color: #fff;
+    }
+    .btn-success {
+      background: #20b56b;
+      color: #fff;
+    }
+    .icon {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      flex: 0 0 18px;
+    }
+    .icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 250, 246, 0.88);
+      border-bottom: 1px solid rgba(36, 29, 32, 0.08);
+    }
+    .nav-wrap {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.28), transparent),
+        radial-gradient(circle at 34% 25%, #ffe7a8 0 18%, transparent 19%),
+        linear-gradient(135deg, var(--rose), var(--gold));
+      box-shadow: 0 12px 24px rgba(232, 63, 140, 0.22);
+    }
+    header h1 {
+      color: var(--ink);
+      font-size: clamp(18px, 2vw, 25px);
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+    header small {
+      display: block;
+      margin-top: 4px;
+      color: #886f7c;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 750;
+      padding: 9px 10px;
+      border-radius: var(--radius);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    nav a:hover {
+      background: rgba(232, 63, 140, 0.08);
+      color: var(--rose-deep);
+    }
+    .cart-btn-nav {
+      background: var(--ink);
+      color: white !important;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 24px rgba(23, 17, 20, 0.16);
+    }
+    #cart-count-nav {
+      min-width: 22px;
+      min-height: 22px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--gold);
+      color: #1b1307;
+      font-size: 12px;
+      border-radius: 50%;
+      margin-left: 6px;
+      padding: 2px 6px;
+    }
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(12, 8, 10, 0.88), rgba(21, 14, 18, 0.48), rgba(12, 8, 10, 0.76)),
+        url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1800&auto=format&fit=crop") center/cover;
+      transform: translateY(var(--parallax, 0px)) scale(1.08);
+      z-index: -2;
+      will-change: transform;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 34%;
+      background: linear-gradient(0deg, rgba(255, 250, 243, 1), transparent);
+      z-index: -1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.82fr);
+      align-items: center;
+      gap: 42px;
+      padding: 70px 0 90px;
+    }
+    .hero-copy {
+      max-width: 690px;
+      transform: translateZ(0);
+    }
+    .hero h2 {
+      margin-top: 18px;
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      max-width: 780px;
+      text-shadow: 0 22px 46px rgba(0,0,0,0.35);
+    }
+    .hero p {
+      width: min(590px, 100%);
+      margin-top: 22px;
+      color: rgba(255,255,255,0.86);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .hero-scene {
+      position: relative;
+      min-height: 470px;
+      perspective: 1200px;
+      display: grid;
+      place-items: center;
+    }
+    .floating-card {
+      position: absolute;
+      width: min(250px, 44vw);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.34);
+      transform-style: preserve-3d;
+      animation: floatY 6.5s ease-in-out infinite;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255,255,255,0.12);
+    }
+    .floating-card img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+    }
+    .floating-card span {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      right: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(23, 17, 20, 0.68);
+      backdrop-filter: blur(10px);
+      font-weight: 800;
+      color: #fff;
+    }
+    .float-a {
+      right: 12%;
+      top: 24px;
+      transform: rotateY(-18deg) rotateZ(4deg);
+    }
+    .float-b {
+      left: 5%;
+      bottom: 40px;
+      width: min(218px, 40vw);
+      animation-delay: -1.6s;
+      transform: rotateY(16deg) rotateZ(-5deg);
+    }
+    .float-b img {
+      height: 284px;
+    }
+    .hero-orbit {
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgba(216, 168, 62, 0.42);
+      border-radius: 50%;
+      animation: spin 18s linear infinite;
+      opacity: 0.8;
+    }
+    .hero-orbit::before,
+    .hero-orbit::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 10px rgba(216, 168, 62, 0.13);
+    }
+    .hero-orbit::before {
+      top: 24px;
+      left: 38px;
+    }
+    .hero-orbit::after {
+      bottom: 18px;
+      right: 50px;
+      background: var(--rose);
+      box-shadow: 0 0 0 10px rgba(232, 63, 140, 0.14);
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(36, 29, 32, 0.12);
+      border: 1px solid rgba(36, 29, 32, 0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: -52px;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow);
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      padding: 22px;
+    }
+    .stat b {
+      display: block;
+      color: var(--rose-deep);
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1;
+    }
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: #6e5c64;
+      font-weight: 700;
+    }
+    section {
+      padding: 74px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+    .section-title {
+      color: var(--ink);
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+    .section-kicker {
+      margin-bottom: 9px;
+      color: var(--rose-deep);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(232, 63, 140, 0.16);
+      box-shadow: 0 18px 46px rgba(29, 18, 22, 0.1);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .card:hover {
+      box-shadow: 0 28px 66px rgba(29, 18, 22, 0.18);
+      border-color: rgba(216, 168, 62, 0.52);
+    }
+    .card-media {
+      position: relative;
+      overflow: hidden;
+    }
+    .card img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 0.45s ease;
+    }
+    .card:hover img {
+      transform: scale(1.08);
+    }
+    .category-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      border-radius: 999px;
+      background: rgba(23, 17, 20, 0.72);
+      color: #fff;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+      text-transform: capitalize;
+    }
+    .card-content {
+      padding: 18px;
+    }
+    .card-content h3 {
+      font-size: 19px;
+      line-height: 1.25;
+      min-height: 48px;
+    }
+    .size-line {
+      margin-top: 9px;
+      color: #6e5c64;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 17px;
+    }
+    .price {
+      color: var(--rose-deep);
+      font-size: 23px;
+      font-weight: 900;
+    }
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(36, 29, 32, 0.1);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .buy-btn {
+      width: 100%;
+      margin-top: 16px;
+      min-height: 44px;
+      background: var(--ink);
+      color: white;
+      border-radius: var(--radius);
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      background: var(--rose-deep);
+      box-shadow: 0 14px 28px rgba(185, 22, 99, 0.18);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .empty-section {
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px dashed rgba(36,29,32,0.18);
+      color: #77676e;
+      background: rgba(255,255,255,0.58);
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 7, 8, 0.62);
+      z-index: 900;
+      display: none;
+      backdrop-filter: blur(8px);
+    }
+    .overlay.show {
+      display: block;
+    }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(470px, 100%);
+      height: 100vh;
+      background: #fffaf6;
+      z-index: 920;
+      transform: translateX(105%);
+      transition: transform 0.32s ease;
+      box-shadow: -28px 0 70px rgba(0,0,0,0.24);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-drawer.show {
+      transform: translateX(0);
+    }
+    .drawer-head,
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px;
+      border-bottom: 1px solid rgba(36, 29, 32, 0.09);
+    }
+    .drawer-head h2,
+    .modal-head h2 {
+      font-size: 23px;
+      line-height: 1.1;
+    }
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid rgba(36,29,32,0.1);
+      cursor: pointer;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: white;
+      border: 1px solid rgba(36,29,32,0.08);
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(31, 18, 24, 0.06);
+    }
+    .cart-item img {
+      width: 76px;
+      height: 88px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .cart-item h4 {
+      font-size: 16px;
+      line-height: 1.22;
+    }
+    .cart-line {
+      margin-top: 7px;
+      color: #6e5c64;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #fff5fa;
+      border: 1px solid rgba(232,63,140,0.14);
+    }
+    .remove-btn {
+      background: none;
+      color: #d62342;
+      cursor: pointer;
+      font-weight: 900;
+    }
+    .drawer-foot {
+      padding: 20px 22px 22px;
+      border-top: 1px solid rgba(36, 29, 32, 0.09);
+      background: white;
+    }
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 950;
+      margin-bottom: 14px;
+    }
+    .modal {
+      position: fixed;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -46%) scale(0.98);
+      width: min(820px, calc(100% - 28px));
+      max-height: min(88vh, 820px);
+      overflow: hidden;
+      background: #fffaf6;
+      border-radius: 10px;
+      z-index: 940;
+      box-shadow: var(--shadow);
+      display: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .modal.show {
+      display: block;
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .modal-body {
+      overflow-y: auto;
+      max-height: calc(min(88vh, 820px) - 82px);
+      padding: 24px;
+    }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.7fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .form-field {
+      display: grid;
+      gap: 7px;
+    }
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+    label {
+      color: #4e4046;
+      font-weight: 850;
+      font-size: 13px;
+    }
+    input,
+    textarea,
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid rgba(36, 29, 32, 0.14);
+      border-radius: var(--radius);
+      background: white;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(232,63,140,0.66);
+      box-shadow: 0 0 0 4px rgba(232,63,140,0.09);
+    }
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .payment-card {
+      position: relative;
+      display: grid;
+      gap: 7px;
+      padding: 14px;
+      border: 1px solid rgba(36,29,32,0.12);
+      border-radius: var(--radius);
+      background: #fff;
+      cursor: pointer;
+      min-height: 88px;
+    }
+    .payment-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .payment-card strong {
+      font-size: 15px;
+    }
+    .payment-card span {
+      color: #796871;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .payment-card:has(input:checked) {
+      border-color: rgba(232, 63, 140, 0.72);
+      box-shadow: 0 12px 24px rgba(232, 63, 140, 0.12);
+      background: #fff4fa;
+    }
+    .upi-note,
+    .location-status {
+      display: none;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: #fff0d8;
+      color: #5a3e08;
+      font-weight: 750;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid rgba(216,168,62,0.3);
+    }
+    .upi-note.show,
+    .location-status.show {
+      display: block;
+    }
+    .order-summary {
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(36,29,32,0.95), rgba(61,36,47,0.92)),
+        url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=900&auto=format&fit=crop") center/cover;
+      color: white;
+      padding: 18px;
+      position: sticky;
+      top: 96px;
+      overflow: hidden;
+    }
+    .order-summary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(23,17,20,0.92), rgba(23,17,20,0.72));
+    }
+    .order-summary > * {
+      position: relative;
+    }
+    .summary-list {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+      max-height: 230px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .summary-line {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      color: rgba(255,255,255,0.86);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .summary-total {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 22px;
+      font-weight: 950;
+    }
+    .manager-panel {
+      background:
+        linear-gradient(145deg, rgba(23,17,20,0.97), rgba(41,28,34,0.96)),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1500&auto=format&fit=crop") center/cover;
+      color: white;
+      padding: clamp(22px, 4vw, 40px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .manager-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(23,17,20,0.96), rgba(23,17,20,0.78));
+    }
+    .manager-panel > * {
+      position: relative;
+    }
+    .manager-panel h3 {
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+    .manager-panel label {
+      color: rgba(255,255,255,0.8);
+    }
+    .manager-panel input,
+    .manager-panel select,
+    .manager-panel textarea {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+    .manager-panel input::placeholder,
+    .manager-panel textarea::placeholder {
+      color: rgba(255,255,255,0.58);
+    }
+    .manager-panel select option {
+      color: var(--ink);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .manager-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 850;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--ink);
+    }
+    .manager-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .mini-panel {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .inventory-item,
+    .order-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .inventory-item {
+      grid-template-columns: 58px 1fr auto;
+      align-items: center;
+    }
+    .inventory-item img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .order-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .order-card p {
+      color: rgba(255,255,255,0.76);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(216,168,62,0.18);
+      color: #ffe4a0;
+      border: 1px solid rgba(216,168,62,0.26);
+      white-space: nowrap;
+    }
+    .status.approved {
+      background: rgba(32,181,107,0.18);
+      color: #a7ffd1;
+      border-color: rgba(32,181,107,0.28);
+    }
+    .status.cancelled {
+      background: rgba(227,52,79,0.18);
+      color: #ffc2cc;
+      border-color: rgba(227,52,79,0.28);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 1200;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      font-weight: 800;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    footer {
+      background: var(--ink);
+      color: white;
+      padding: 42px 0;
+      margin-top: 40px;
+    }
+    footer .shell {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    footer p {
+      color: rgba(255,255,255,0.72);
+      margin-top: 6px;
+    }
+    @keyframes floatY {
+      0%,
+      100% {
+        translate: 0 0;
+      }
+      50% {
+        translate: 0 -18px;
+      }
+    }
+    @keyframes spin {
+      to {
+        rotate: 360deg;
+      }
+    }
+    @media (max-width: 900px) {
+      .hero-grid,
+      .checkout-grid,
+      .manager-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-scene {
+        min-height: 360px;
+      }
+      .float-a {
+        right: 8%;
+      }
+      .float-b {
+        left: 4%;
+      }
+      .stats-strip {
+        margin-top: -26px;
+      }
+      .order-summary {
+        position: static;
+      }
+    }
+    @media (max-width: 720px) {
+      .nav-wrap {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+      nav {
+        justify-content: flex-start;
+        width: 100%;
+      }
+      nav a {
+        font-size: 14px;
+        padding: 8px 9px;
+      }
+      .hero {
+        min-height: auto;
+      }
+      .hero-grid {
+        padding: 48px 0 70px;
+      }
+      .hero-scene {
+        display: none;
+      }
+      .stats-strip,
+      .form-grid,
+      .payment-options {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+      .modal-body {
+        padding: 18px;
+      }
+      .inventory-item {
+        grid-template-columns: 52px 1fr;
+      }
+      .inventory-item .btn {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    a{text-decoration: none;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav-wrap">
+      <a class="brand" href="#top" aria-label="Gangoli Clothe House home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <h1>Gangoli Cloth House</h1>
+          <small>Luxury Fashion 2026</small>
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#trending">Trending</a>
+        <a href="#men">Men</a>
+        <a href="#women">Women</a>
+        <a href="#kids">Kids</a>
+        <a href="#manager">Manager</a>
+        <a href="javascript:void(0)" class="cart-btn-nav" onclick="toggleCart(true)">
+          Cart <span id="cart-count-nav">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-label="Gangoli Clothe House hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy reveal">
+          <span class="pill">Haryana Delivery</span>
+          <h2>Luxury Fashion 2026</h2>
+          <p>Premium ethnic wear, jackets, kidswear, and accessories with WhatsApp checkout, live location, and manager order approval.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#trending">Shop Collection</a>
+            <button class="btn btn-soft" type="button" onclick="toggleCart(true)">Open Bag</button>
+          </div>
+        </div>
+        <div class="hero-scene" id="hero-scene" aria-hidden="true">
+          <div class="hero-orbit"></div>
+          <div class="floating-card float-a" data-float-card>
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=900&auto=format&fit=crop" alt="" />
+            <span>Wedding Edit</span>
+          </div>
+          <div class="floating-card float-b" data-float-card>
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" alt="" />
+            <span>Festive Menswear</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="shell stats-strip reveal">
+      <div class="stat"><b>23</b><span>Haryana districts</span></div>
+      <div class="stat"><b>2</b><span>Payment modes</span></div>
+      <div class="stat"><b>24/7</b><span>WhatsApp ordering</span></div>
+    </div>
+    <section id="trending" class="shell reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">New Arrivals</p>
+          <h2 class="section-title">Trending Now</h2>
+        </div>
+        <span class="pill">Fast WhatsApp Checkout</span>
+      </div>
+      <div class="products" id="trending-products"></div>
+    </section>
+    <section id="men" class="shell reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Tailored Looks</p>
+          <h2 class="section-title">Men's Collection</h2>
+        </div>
+      </div>
+      <div class="products" id="men-products"></div>
+    </section>
+    <section id="women" class="shell reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Occasion Wear</p>
+          <h2 class="section-title">Women's Collection</h2>
+        </div>
+      </div>
+      <div class="products" id="women-products"></div>
+    </section>
+    <section id="kids" class="shell reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Little Fits</p>
+          <h2 class="section-title">Kids Wear</h2>
+        </div>
+      </div>
+      <div class="products" id="kids-products"></div>
+    </section>
+    <section id="accessories" class="shell reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Finishing Touch</p>
+          <h2 class="section-title">Accessories</h2>
+        </div>
+      </div>
+      <div class="products" id="accessories-products"></div>
+    </section>
+    <section id="manager" class="shell reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Private Desk</p>
+          <h2 class="section-title">Store Management</h2>
+        </div>
+      </div>
+      <div class="manager-panel" id="login-box">
+        <div class="manager-grid">
+          <div>
+            <h3>Admin Login</h3>
+            <p style="color:rgba(255,255,255,0.7); line-height:1.6; margin-bottom:18px;">Manager WhatsApp: +91 7404270500</p>
+          </div>
+          <div class="mini-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="username">Username</label>
+                <input type="text" id="username" autocomplete="username" placeholder="admin" />
+              </div>
+              <div class="form-field">
+                <label for="password">Password</label>
+                <input type="password" id="password" autocomplete="current-password" placeholder="Password" />
+              </div>
+            </div>
+            <button class="btn btn-gold" type="button" onclick="loginManager()" style="width:100%; margin-top:14px;">Login</button>
+            <p id="login-error" style="color:#ff9baa; margin-top:10px; font-weight:800;"></p>
+          </div>
+        </div>
+      </div>
+      <div class="manager-panel hidden" id="manager-panel">
+        <div class="manager-tabs" role="tablist" aria-label="Manager panels">
+          <button class="tab-btn active" type="button" data-manager-tab="inventory" onclick="switchManagerTab('inventory')">Inventory</button>
+          <button class="tab-btn" type="button" data-manager-tab="orders" onclick="switchManagerTab('orders')">Orders</button>
+        </div>
+        <div id="inventory-tab" class="manager-tab-panel">
+          <div class="manager-grid">
+            <div class="mini-panel">
+              <h3>Add New Stock</h3>
+              <div class="form-field">
+                <label for="cloth-name">Item Name</label>
+                <input type="text" id="cloth-name" placeholder="Royal kurta set" />
+              </div>
+              <div class="form-field">
+                <label for="cloth-size">Available Sizes</label>
+                <input type="text" id="cloth-size" placeholder="M, L, XL" />
+              </div>
+              <div class="form-field">
+                <label for="cloth-price">Price</label>
+                <input type="number" id="cloth-price" placeholder="2499" min="1" />
+              </div>
+              <div class="form-field">
+                <label for="cloth-category">Category</label>
+                <select id="cloth-category">
+                  <option value="trending">Trending</option>
+                  <option value="men">Men</option>
+                  <option value="women">Women</option>
+                  <option value="kids">Kids</option>
+                  <option value="accessories">Accessories</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cloth-image">Product Image</label>
+                <input type="file" id="cloth-image" accept="image/*" />
+              </div>
+              <button class="btn btn-gold" type="button" onclick="addProduct()" style="width:100%; margin-top:14px;">Save Product</button>
+            </div>
+            <div class="mini-panel">
+              <h3>Current Inventory</h3>
+              <div id="manager-products"></div>
+            </div>
+          </div>
+        </div>
+        <div id="orders-tab" class="manager-tab-panel hidden">
+          <div class="mini-panel">
+            <div class="section-head" style="margin-bottom:10px;">
+              <div>
+                <h3 style="margin-bottom:0;">Customer Orders</h3>
+                <p style="color:rgba(255,255,255,0.7); margin-top:6px;">Approve or cancel, then notify customer on WhatsApp.</p>
+              </div>
+              <button class="btn btn-soft" type="button" onclick="clearCompletedOrders()">Clear Closed</button>
+            </div>
+            <div id="manager-orders"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <div>
+        <h3>Gangoli Clothe House &copy; 2026</h3>
+        <p>Premium Quality | Delivery Across Haryana</p>
+      </div>
+      <div>
+        <h3>WhatsApp</h3>
+        <p>+91 7404270500</p>
+      </div>
+    </div>
+  </footer>
+  <div id="cart-overlay" class="overlay" onclick="toggleCart(false)"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping bag">
+    <div class="drawer-head">
+      <div>
+        <h2>Your Shopping Bag</h2>
+        <p style="color:#7a6871; margin-top:4px; font-weight:700;"><span id="cart-count-text">0</span> items selected</p>
+      </div>
+      <button class="close-btn" type="button" aria-label="Close cart" onclick="toggleCart(false)">&times;</button>
+    </div>
+    <div class="drawer-body" id="cart-items-container"></div>
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>Grand Total</span>
+        <span>&#8377;<span id="cart-total">0</span></span>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="openCheckout()" style="width:100%;">Checkout on WhatsApp</button>
+      <button class="btn btn-soft" type="button" onclick="toggleCart(false)" style="width:100%; margin-top:10px;">Continue Shopping</button>
+    </div>
+  </aside>
+  <div id="checkout-overlay" class="overlay" onclick="closeCheckout()"></div>
+  <section id="checkout-modal" class="modal" aria-label="Checkout form">
+    <div class="modal-head">
+      <div>
+        <h2>Place Order</h2>
+        <p style="color:#7a6871; margin-top:4px; font-weight:700;">Manager WhatsApp: +91 7404270500</p>
+      </div>
+      <button class="close-btn" type="button" aria-label="Close checkout" onclick="closeCheckout()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="checkout-grid">
+        <form id="checkout-form" onsubmit="submitOrder(event)">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="customer-name">Full Name</label>
+              <input type="text" id="customer-name" required placeholder="Customer name" />
+            </div>
+            <div class="form-field">
+              <label for="customer-phone">WhatsApp Mobile</label>
+              <input type="tel" id="customer-phone" required placeholder="10 digit number" maxlength="13" />
+            </div>
+            <div class="form-field">
+              <label for="customer-district">District</label>
+              <select id="customer-district" required onchange="updateBlocks()"></select>
+            </div>
+            <div class="form-field">
+              <label for="customer-block">Block</label>
+              <select id="customer-block" required onchange="updateVillageHints()"></select>
+            </div>
+            <div class="form-field">
+              <label for="customer-village">Village / Colony / Ward</label>
+              <input list="village-options" id="customer-village" required placeholder="Start typing village" />
+              <datalist id="village-options"></datalist>
+            </div>
+            <div class="form-field">
+              <label for="customer-pincode">Pincode</label>
+              <input type="text" id="customer-pincode" required maxlength="6" inputmode="numeric" placeholder="125001" />
+            </div>
+            <div class="form-field full">
+              <label for="customer-address">Full Address</label>
+              <textarea id="customer-address" required placeholder="House number, street, landmark"></textarea>
+            </div>
+            <div class="form-field full">
+              <label for="manual-location">Live Location Link</label>
+              <div style="display:grid; grid-template-columns:1fr auto; gap:10px;">
+                <input type="url" id="manual-location" placeholder="Google Maps link" />
+                <button class="btn btn-soft" type="button" onclick="captureLocation()">Use Location</button>
+              </div>
+              <div id="location-status" class="location-status"></div>
+            </div>
+            <div class="form-field full">
+              <label>Payment Mode</label>
+              <div class="payment-options">
+                <label class="payment-card">
+                  <input type="radio" name="payment-mode" value="Cash on Delivery" checked onchange="toggleUpiNote()" />
+                  <strong>Cash on Delivery</strong>
+                  <span>Pay when the order reaches your address.</span>
+                </label>
+                <label class="payment-card">
+                  <input type="radio" name="payment-mode" value="WhatsApp UPI" onchange="toggleUpiNote()" />
+                  <strong>WhatsApp UPI</strong>
+                  <span>Use WhatsApp/UPI and contact 7404270500 after payment.</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-field full">
+              <div id="upi-note" class="upi-note">After UPI payment, send screenshot and contact +91 7404270500 on WhatsApp. Your order message will also go to the same manager number.</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%; margin-top:18px;">Send Order to Manager</button>
+        </form>
+        <aside class="order-summary">
+          <span class="pill" style="background:rgba(255,255,255,0.12); color:#ffe4a0;">Order Preview</span>
+          <div class="summary-list" id="checkout-summary-list"></div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span>&#8377;<span id="checkout-total">0</span></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const MANAGER_PHONE = "917404270500";
+    const PRODUCT_KEY = "gangoli_products_v2";
+    const CART_KEY = "gangoli_cart_v2";
+    const ORDER_KEY = "gangoli_orders_v2";
+    const defaultProducts = [
+      { id: 1, name: "Premium Silk Kurta", size: "M, L, XL", price: 2499, category: "men", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop" },
+      { id: 2, name: "Royal Lehenga Set", size: "S, M, L", price: 7999, category: "women", image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200&auto=format&fit=crop" },
+      { id: 3, name: "Trending Winter Jacket", size: "M, L, XL", price: 4999, category: "trending", image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop" },
+      { id: 4, name: "Designer Kids Sherwani", size: "2Y, 4Y, 6Y", price: 1899, category: "kids", image: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=1200&auto=format&fit=crop" },
+      { id: 5, name: "Gold Tone Clutch", size: "One Size", price: 1299, category: "accessories", image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop" },
+      { id: 6, name: "Velvet Festive Blazer", size: "M, L, XL, XXL", price: 5499, category: "trending", image: "https://images.unsplash.com/photo-1507680434567-5739c80be1ac?q=80&w=1200&auto=format&fit=crop" }
+    ];
+    const haryanaLocations = {
+      "Ambala": {
+        "Ambala-I": ["Balana", "Kalarheri", "Manakpur", "Sullar", "Other / Type manually"],
+        "Ambala-II": ["Boh", "Kardhan", "Khudda Kalan", "Sambhalkha", "Other / Type manually"],
+        "Barara": ["Adhoya", "Barara", "Dheen", "Tandwal", "Other / Type manually"],
+        "Naraingarh": ["Bhareri Kalan", "Chhoti Kohri", "Naraingarh", "Shahpur", "Other / Type manually"],
+        "Saha": ["Bihta", "Kesri", "Saha", "Tharwa", "Other / Type manually"],
+        "Shahzadpur": ["Dhanana", "Kakkar Majra", "Patrehri", "Shahzadpur", "Other / Type manually"]
+      },
+      "Bhiwani": {
+        "Bawani Khera": ["Bawani Khera", "Pur", "Sui", "Tigrana", "Other / Type manually"],
+        "Behal": ["Behal", "Gokalpura", "Kairu", "Patwan", "Other / Type manually"],
+        "Bhiwani": ["Bapora", "Dhanana", "Haluwas", "Ninan", "Other / Type manually"],
+        "Kairu": ["Devsar", "Kairu", "Lohani", "Nathuwas", "Other / Type manually"],
+        "Loharu": ["Barwas", "Loharu", "Obra", "Singhani", "Other / Type manually"],
+        "Siwani": ["Budhsheli", "Garanpura", "Siwani", "Talwandi Rukka", "Other / Type manually"],
+        "Tosham": ["Dulheri", "Isharwal", "Khanak", "Tosham", "Other / Type manually"]
+      },
+      "Charkhi Dadri": {
+        "Badhra": ["Badhra", "Kari Dharni", "Mandhi Hariya", "Rehrod", "Other / Type manually"],
+        "Baund Kalan": ["Baund Kalan", "Jhinjhar", "Misri", "Rankoli", "Other / Type manually"],
+        "Charkhi Dadri": ["Charkhi", "Dadri", "Loharwara", "Rawaldhi", "Other / Type manually"],
+        "Jhojhu": ["Jhojhu Kalan", "Kaliyana", "Mankawas", "Rambass", "Other / Type manually"],
+        "Sanwar": ["Achina", "Sanwar", "Sankror", "Tiwala", "Other / Type manually"]
+      },
+      "Faridabad": {
+        "Ballabgarh": ["Atali", "Chandawali", "Mohna", "Sikri", "Other / Type manually"],
+        "Faridabad": ["Badkhal", "Fatehpur Chandila", "Pali", "Tilpat", "Other / Type manually"],
+        "Tigaon": ["Bhuapur", "Kheri Kalan", "Neemka", "Tigaon", "Other / Type manually"]
+      },
+      "Fatehabad": {
+        "Bhattu Kalan": ["Ban Mandori", "Bhattu Kalan", "Dhand", "Jandwala Bagar", "Other / Type manually"],
+        "Bhuna": ["Bhuna", "Dholu", "Gorakhpur", "Mochiwali", "Other / Type manually"],
+        "Fatehabad": ["Aherwan", "Bighar", "Dhangar", "Matana", "Other / Type manually"],
+        "Jakhal": ["Chandpura", "Jakhal", "Kudni", "Talwara", "Other / Type manually"],
+        "Ratia": ["Baliyala", "Lali", "Ratia", "Rattangarh", "Other / Type manually"],
+        "Tohana": ["Akanwali", "Jamala", "Samain", "Tohana", "Other / Type manually"]
+      },
+      "Gurugram": {
+        "Farrukhnagar": ["Baslambi", "Farrukhnagar", "Jamalgadh", "Sultanpur", "Other / Type manually"],
+        "Gurugram": ["Bandhwari", "Basai", "Chakkarpur", "Wazirabad", "Other / Type manually"],
+        "Pataudi": ["Bhorakalan", "Jamalpur", "Pataudi", "Taj Nagar", "Other / Type manually"],
+        "Sohna": ["Bhondsi", "Damdama", "Ghamroj", "Sohna", "Other / Type manually"]
+      },
+      "Hansi": {
+        "Hansi-I": ["Dhana Kalan", "Hansi Rural", "Masudpur", "Sisai", "Other / Type manually"],
+        "Hansi-II": ["Bhatla", "Garhi", "Hazampur", "Mehnda", "Other / Type manually"],
+        "Narnaund": ["Gamra", "Kheri Lochab", "Narnaund", "Rajthal", "Other / Type manually"]
+      },
+      "Hisar": {
+        "Adampur": ["Adampur", "Bagla", "Kohli", "Siswal", "Other / Type manually"],
+        "Agroha": ["Agroha", "Fransi", "Kirmara", "Landhari", "Other / Type manually"],
+        "Barwala": ["Barwala", "Bugana", "Kharak Punia", "Matloda", "Other / Type manually"],
+        "Hisar-I": ["Balsamand", "Gangwa", "Mangali", "Talwandi Rana", "Other / Type manually"],
+        "Hisar-II": ["Arya Nagar", "Dabra", "Mayar", "Satroad", "Other / Type manually"],
+        "Uklana": ["Chamar Khera", "Kundanpura", "Uklana Mandi", "Surewala", "Other / Type manually"]
+      },
+      "Jhajjar": {
+        "Bahadurgarh": ["Asaudha", "Badli", "Bahadurgarh", "Nuna Majra", "Other / Type manually"],
+        "Beri": ["Beri", "Dujana", "Lakaria", "Wazirpur", "Other / Type manually"],
+        "Jhajjar": ["Babepur", "Gijarodh", "Jhajjar", "Silani", "Other / Type manually"],
+        "Matanhail": ["Akheri Madanpur", "Matanhail", "Sehlanga", "Tumaheri", "Other / Type manually"],
+        "Salhawas": ["Bithla", "Dighal", "Salhawas", "Subana", "Other / Type manually"]
+      },
+      "Jind": {
+        "Alewa": ["Alewa", "Bighana", "Kheri Bulanwali", "Naguran", "Other / Type manually"],
+        "Jind": ["Amarheri", "Jhanj Kalan", "Jind Rural", "Nirjan", "Other / Type manually"],
+        "Julana": ["Budha Khera", "Julana", "Kila Zafargarh", "Malvi", "Other / Type manually"],
+        "Narwana": ["Belarkha", "Dhamtan Sahib", "Narwana", "Ujhana", "Other / Type manually"],
+        "Pillukhera": ["Bhambhewa", "Morkhi", "Pillukhera", "Ritauli", "Other / Type manually"],
+        "Safidon": ["Anchra Kalan", "Karkhana", "Safidon", "Singhana", "Other / Type manually"],
+        "Uchana": ["Baroda", "Daroli Khera", "Karsindhu", "Uchana", "Other / Type manually"]
+      },
+      "Kaithal": {
+        "Dhand": ["Dhand", "Fatehpur", "Kaul", "Pabnawa", "Other / Type manually"],
+        "Guhla": ["Bhagal", "Guhla", "Kharkan", "Sega", "Other / Type manually"],
+        "Kaithal": ["Deoban", "Keorak", "Kutubpur", "Naina", "Other / Type manually"],
+        "Kalayat": ["Balu", "Kalayat", "Kolekhan", "Ramgarh Pandwa", "Other / Type manually"],
+        "Pundri": ["Fatehpur", "Habri", "Pundri", "Teek", "Other / Type manually"],
+        "Rajound": ["Kithana", "Rajound", "Rohera", "Songal", "Other / Type manually"],
+        "Siwan": ["Kangthali", "Siwan", "Titram", "Urlana", "Other / Type manually"]
+      },
+      "Karnal": {
+        "Assandh": ["Assandh", "Ballah", "Jalmana", "Salwan", "Other / Type manually"],
+        "Gharaunda": ["Gharaunda", "Kaimla", "Kutail", "Staundi", "Other / Type manually"],
+        "Indri": ["Biana", "Indri", "Khanpur", "Muradgarh", "Other / Type manually"],
+        "Karnal": ["Budha Khera", "Daha", "Kachhwa", "Phoosgarh", "Other / Type manually"],
+        "Kunjpura": ["Bastara", "Kalvehri", "Kunjpura", "Mangalpur", "Other / Type manually"],
+        "Munak": ["Bansa", "Kheri Munak", "Munak", "Ramba", "Other / Type manually"],
+        "Nilokheri": ["Amin", "Butana", "Nilokheri", "Samanabahu", "Other / Type manually"],
+        "Nissing": ["Biana", "Gondar", "Nissing", "Singhra", "Other / Type manually"]
+      },
+      "Kurukshetra": {
+        "Babain": ["Babain", "Bargat", "Mangoli Jattan", "Sunarian", "Other / Type manually"],
+        "Ismailabad": ["Ismailabad", "Jhansa", "Thaska Miranji", "Tyora", "Other / Type manually"],
+        "Ladwa": ["Ban", "Bapdi", "Ladwa", "Sonti", "Other / Type manually"],
+        "Pehowa": ["Bhor Saidan", "Gumthala Garhu", "Pehowa", "Thana", "Other / Type manually"],
+        "Pipli": ["Bir Pipli", "Khanpur Kolian", "Masana", "Pipli", "Other / Type manually"],
+        "Shahabad": ["Dhurala", "Ismailpur", "Shahabad", "Yara", "Other / Type manually"],
+        "Thanesar": ["Amin", "Mirzapur", "Palwal", "Thanesar", "Other / Type manually"]
+      },
+      "Mahendragarh": {
+        "Ateli Nangal": ["Ateli", "Bachhod", "Kanti", "Tobra", "Other / Type manually"],
+        "Kanina": ["Bawania", "Kanina", "Kotia", "Sehlang", "Other / Type manually"],
+        "Mahendragarh": ["Bawania", "Bucholi", "Mahendragarh", "Palri Panihara", "Other / Type manually"],
+        "Nangal Chaudhary": ["Dhanota", "Nangal Chaudhary", "Niyamatpur", "Raghunathpura", "Other / Type manually"],
+        "Narnaul": ["Barkoda", "Narnaul Rural", "Nizampur", "Patikara", "Other / Type manually"],
+        "Satnali": ["Digrota", "Satnali", "Shyampura", "Surheti Jakhal", "Other / Type manually"],
+        "Sihma": ["Budhwal", "Dongra Ahir", "Sihma", "Unhani", "Other / Type manually"]
+      },
+      "Nuh": {
+        "Ferozepur Jhirka": ["Agon", "Ferozepur Jhirka", "Sakras", "Tigaon", "Other / Type manually"],
+        "Indri": ["Ghasera", "Indri", "Kherli Kalan", "Nagal Mubarikpur", "Other / Type manually"],
+        "Nagina": ["Badkali", "Nagina", "Uleta", "Umra", "Other / Type manually"],
+        "Nuh": ["Adbar", "Malab", "Nuh", "Salamba", "Other / Type manually"],
+        "Punahana": ["Bichhor", "Pinangwan", "Punahana", "Singar", "Other / Type manually"],
+        "Taoru": ["Didhara", "Jhamuwas", "Mohammadpur Ahir", "Taoru", "Other / Type manually"]
+      },
+      "Palwal": {
+        "Badoli": ["Badoli", "Chhajju Nagar", "Deeghot", "Rasulpur", "Other / Type manually"],
+        "Hathin": ["Bichpuri", "Hathin", "Malokhra", "Ransika", "Other / Type manually"],
+        "Hassanpur": ["Bamni Khera", "Hassanpur", "Kuslipur", "Likhi", "Other / Type manually"],
+        "Hodal": ["Banchari", "Hodal", "Khatela Sarai", "Seoli", "Other / Type manually"],
+        "Palwal": ["Alapur", "Asawata", "Kithwari", "Palwal Rural", "Other / Type manually"],
+        "Prithla": ["Chhaprola", "Dudhola", "Prithla", "Seekri", "Other / Type manually"]
+      },
+      "Panchkula": {
+        "Barwala": ["Barwala", "Bhareli", "Sultanpur", "Toka", "Other / Type manually"],
+        "Morni": ["Bhoj Balig", "Mandhana", "Morni", "Thapli", "Other / Type manually"],
+        "Pinjore": ["Bitna", "Kalka", "Pinjore", "Tipra", "Other / Type manually"],
+        "Raipur Rani": ["Hangola", "Raipur Rani", "Samlehri", "Tibbi Majra", "Other / Type manually"]
+      },
+      "Panipat": {
+        "Bapoli": ["Bapoli", "Chulkana", "Jalalpur", "Sanoli Khurd", "Other / Type manually"],
+        "Israna": ["Bandh", "Israna", "Mandi", "Seenk", "Other / Type manually"],
+        "Madlauda": ["Bhadar", "Madlauda", "Nara", "Sithana", "Other / Type manually"],
+        "Panipat": ["Babarpur", "Kabri", "Noorwala", "Siwah", "Other / Type manually"],
+        "Samalkha": ["Chulkana", "Kiwana", "Patti Kalyana", "Samalkha", "Other / Type manually"]
+      },
+      "Rewari": {
+        "Bawal": ["Bawal", "Dharuhera", "Garhi Bolni", "Jaliawas", "Other / Type manually"],
+        "Dahina": ["Dahina", "Gokalgarh", "Jatusana", "Kanwali", "Other / Type manually"],
+        "Jatusana": ["Boria Kamalpur", "Jatusana", "Kosli", "Mundra", "Other / Type manually"],
+        "Khol at Rewari": ["Buroli", "Khaleta", "Khol", "Nangal Mundi", "Other / Type manually"],
+        "Nahar": ["Bawwa", "Nahar", "Rattanthal", "Sudhrana", "Other / Type manually"],
+        "Rewari": ["Bikaner", "Budana", "Lisana", "Rewari Rural", "Other / Type manually"]
+      },
+      "Rohtak": {
+        "Kalanaur": ["Basana", "Kalanaur", "Kherari", "Sangahera", "Other / Type manually"],
+        "Lakhan Majra": ["Bhalaut", "Lakhan Majra", "Mokhra", "Titoli", "Other / Type manually"],
+        "Meham": ["Bahlba", "Madina", "Meham", "Nindana", "Other / Type manually"],
+        "Rohtak": ["Bohar", "Kahnaur", "Rohtak Rural", "Sunaria", "Other / Type manually"],
+        "Sampla": ["Atail", "Ismaila", "Sampla", "Sundana", "Other / Type manually"]
+      },
+      "Sirsa": {
+        "Baragudha": ["Bani", "Baragudha", "Desu Jodha", "Sikanderpur", "Other / Type manually"],
+        "Dabwali": ["Dabwali", "Ganga", "Goriwala", "Panniwala Mota", "Other / Type manually"],
+        "Ellenabad": ["Ellenabad", "Kariwala", "Mallekan", "Talwara Khurd", "Other / Type manually"],
+        "Nathusari Chopta": ["Chaharwala", "Jamal", "Nathusari Chopta", "Rupana", "Other / Type manually"],
+        "Odhan": ["Chormar Khera", "Kalanwali", "Odhan", "Rori", "Other / Type manually"],
+        "Rania": ["Bani", "Dhani Bacheran", "Rania", "Santnagar", "Other / Type manually"],
+        "Sirsa": ["Bajekan", "Khairpur", "Nezadela Kalan", "Sirsa Rural", "Other / Type manually"]
+      },
+      "Sonipat": {
+        "Ganaur": ["Bari", "Ganaur", "Panchi Jatan", "Rajpur", "Other / Type manually"],
+        "Gohana": ["Bali Brahmanan", "Gohana", "Katwal", "Khanpur Kalan", "Other / Type manually"],
+        "Kathura": ["Bhainswal Kalan", "Kathura", "Madina", "Rukhi", "Other / Type manually"],
+        "Kharkhoda": ["Barona", "Khanda", "Kharkhoda", "Saidpur", "Other / Type manually"],
+        "Mundlana": ["Butana", "Mundlana", "Rabhra", "Sisana", "Other / Type manually"],
+        "Rai": ["Kundli", "Rai", "Rasoi", "Sersa", "Other / Type manually"],
+        "Sonipat": ["Badh Khalsa", "Bahalgarh", "Murthal", "Sonipat Rural", "Other / Type manually"]
+      },
+      "Yamunanagar": {
+        "Bilaspur": ["Bilaspur", "Chhachhrauli", "Khera", "Marwa Kalan", "Other / Type manually"],
+        "Chhachhrauli": ["Chhachhrauli", "Khizrabad", "Ledi", "Tajewala", "Other / Type manually"],
+        "Jagadhri": ["Buria", "Jagadhri", "Kalanour", "Sasauli", "Other / Type manually"],
+        "Pratap Nagar": ["Hafizpur", "Mandkheri", "Pratap Nagar", "Tibbi Raiyan", "Other / Type manually"],
+        "Radaur": ["Alahar", "Jathlana", "Radaur", "Topra Kalan", "Other / Type manually"],
+        "Sadhaura": ["Mustafabad", "Rasulpur", "Sadhaura", "Saraswati Nagar", "Other / Type manually"]
+      }
+    };
+    let products = readStorage(PRODUCT_KEY, defaultProducts);
+    let cart = readStorage(CART_KEY, []);
+    let orders = readStorage(ORDER_KEY, []);
+    let capturedLocation = "";
+    function readStorage(key, fallback) {
+      try {
+        return JSON.parse(localStorage.getItem(key)) || fallback;
+      } catch (error) {
+        return fallback;
+      }
+    }
+    function saveAll() {
+      localStorage.setItem(PRODUCT_KEY, JSON.stringify(products));
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
+    }
+    function money(value) {
+      return Number(value || 0).toLocaleString("en-IN");
+    }
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char];
+      });
+    }
+    function categoryLabel(value) {
+      const labels = {
+        trending: "Trending",
+        men: "Men",
+        women: "Women",
+        kids: "Kids",
+        accessories: "Accessories"
+      };
+      return labels[value] || value;
+    }
+    function renderProducts() {
+      const sections = ["trending", "men", "women", "kids", "accessories"];
+      sections.forEach(section => {
+        const container = document.getElementById(`${section}-products`);
+        if (container) container.innerHTML = "";
+      });
+      products.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "card reveal";
+        card.setAttribute("data-tilt-card", "");
+        card.innerHTML = `
+          <div class="card-media">
+            <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+            <span class="category-badge">${escapeHTML(categoryLabel(product.category))}</span>
+          </div>
+          <div class="card-content">
+            <h3>${escapeHTML(product.name)}</h3>
+            <p class="size-line">Size: ${escapeHTML(product.size || "Ask manager")}</p>
+            <div class="price-row">
+              <div class="price">&#8377;${money(product.price)}</div>
+              <span class="pill" style="font-size:11px; min-height:28px;">Premium</span>
+            </div>
+            <button class="buy-btn" type="button" onclick="addToCart(${Number(product.id)})">Click To Buy</button>
+          </div>`;
+        const container = document.getElementById(`${product.category}-products`);
+        if (container) container.appendChild(card);
+      });
+      sections.forEach(section => {
+        const container = document.getElementById(`${section}-products`);
+        if (container && !container.children.length) {
+          container.innerHTML = `<div class="empty-section">No products in this collection yet.</div>`;
+        }
+      });
+      updateCartUI();
+      renderManagerProducts();
+      initTiltCards();
+      revealVisible();
+    }
+    function addToCart(id) {
+      const item = products.find(product => Number(product.id) === Number(id));
+      if (!item) return;
+      const inCart = cart.find(cartItem => Number(cartItem.id) === Number(id));
+      if (inCart) {
+        inCart.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      saveAll();
+      updateCartUI();
+      toggleCart(true);
+      showToast("Added to shopping bag");
+    }
+    function changeQty(id, delta) {
+      const item = cart.find(cartItem => Number(cartItem.id) === Number(id));
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(cartItem => Number(cartItem.id) !== Number(id));
+      }
+      saveAll();
+      updateCartUI();
+    }
+    function removeItem(id) {
+      cart = cart.filter(item => Number(item.id) !== Number(id));
+      saveAll();
+      updateCartUI();
+      showToast("Item removed");
+    }
+    function getCartTotals() {
+      return cart.reduce((acc, item) => {
+        acc.total += Number(item.price) * Number(item.qty);
+        acc.count += Number(item.qty);
+        return acc;
+      }, { total: 0, count: 0 });
+    }
+    function updateCartUI() {
+      const container = document.getElementById("cart-items-container");
+      const totalDisplay = document.getElementById("cart-total");
+      const checkoutTotal = document.getElementById("checkout-total");
+      const navCount = document.getElementById("cart-count-nav");
+      const countText = document.getElementById("cart-count-text");
+      const summary = document.getElementById("checkout-summary-list");
+      const totals = getCartTotals();
+      container.innerHTML = "";
+      summary.innerHTML = "";
+      if (!cart.length) {
+        container.innerHTML = `<div class="empty-section">Your shopping bag is empty.</div>`;
+        summary.innerHTML = `<div class="summary-line"><span>No items selected</span><span>&#8377;0</span></div>`;
+      }
+      cart.forEach(item => {
+        container.innerHTML += `
+          <div class="cart-item">
+            <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
+            <div>
+              <h4>${escapeHTML(item.name)}</h4>
+              <p class="cart-line">&#8377;${money(item.price)} x ${Number(item.qty)}</p>
+              <div class="cart-controls">
+                <div class="qty-control" aria-label="Quantity controls">
+                  <button class="qty-btn" type="button" onclick="changeQty(${Number(item.id)}, -1)">-</button>
+                  <strong>${Number(item.qty)}</strong>
+                  <button class="qty-btn" type="button" onclick="changeQty(${Number(item.id)}, 1)">+</button>
+                </div>
+                <button class="remove-btn" type="button" onclick="removeItem(${Number(item.id)})">Remove</button>
+              </div>
+            </div>
+          </div>`;
+        summary.innerHTML += `
+          <div class="summary-line">
+            <span>${escapeHTML(item.name)} x ${Number(item.qty)}</span>
+            <span>&#8377;${money(Number(item.price) * Number(item.qty))}</span>
+          </div>`;
+      });
+      totalDisplay.innerText = money(totals.total);
+      checkoutTotal.innerText = money(totals.total);
+      navCount.innerText = totals.count;
+      countText.innerText = totals.count;
+    }
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      const overlay = document.getElementById("cart-overlay");
+      const shouldOpen = typeof open === "boolean" ? open : !drawer.classList.contains("show");
+      drawer.classList.toggle("show", shouldOpen);
+      overlay.classList.toggle("show", shouldOpen);
+      document.body.classList.toggle("cart-open", shouldOpen);
+    }
+    function openCheckout() {
+      if (!cart.length) {
+        showToast("Add an item before checkout");
+        return;
+      }
+      toggleCart(false);
+      updateCartUI();
+      document.getElementById("checkout-overlay").classList.add("show");
+      document.getElementById("checkout-modal").classList.add("show");
+      document.body.classList.add("checkout-open");
+    }
+    function closeCheckout() {
+      document.getElementById("checkout-overlay").classList.remove("show");
+      document.getElementById("checkout-modal").classList.remove("show");
+      document.body.classList.remove("checkout-open");
+    }
+    function initLocationSelectors() {
+      const districtSelect = document.getElementById("customer-district");
+      districtSelect.innerHTML = `<option value="">Select district</option>`;
+      Object.keys(haryanaLocations).sort().forEach(district => {
+        districtSelect.innerHTML += `<option value="${escapeHTML(district)}">${escapeHTML(district)}</option>`;
+      });
+      updateBlocks();
+    }
+    function updateBlocks() {
+      const district = document.getElementById("customer-district").value;
+      const blockSelect = document.getElementById("customer-block");
+      blockSelect.innerHTML = `<option value="">Select block</option>`;
+      if (district && haryanaLocations[district]) {
+        Object.keys(haryanaLocations[district]).sort().forEach(block => {
+          blockSelect.innerHTML += `<option value="${escapeHTML(block)}">${escapeHTML(block)}</option>`;
+        });
+      }
+      updateVillageHints();
+    }
+    function updateVillageHints() {
+      const district = document.getElementById("customer-district").value;
+      const block = document.getElementById("customer-block").value;
+      const villageInput = document.getElementById("customer-village");
+      const datalist = document.getElementById("village-options");
+      datalist.innerHTML = "";
+      villageInput.value = "";
+      const hints = district && block && haryanaLocations[district] && haryanaLocations[district][block]
+        ? haryanaLocations[district][block]
+        : [];
+      hints.forEach(village => {
+        datalist.innerHTML += `<option value="${escapeHTML(village)}"></option>`;
+      });
+    }
+    function captureLocation() {
+      const status = document.getElementById("location-status");
+      status.classList.add("show");
+      if (!navigator.geolocation) {
+        status.innerHTML = "Live location is not supported here. Paste a Google Maps link manually.";
+        return;
+      }
+      status.innerHTML = "Getting live location permission...";
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          const lat = position.coords.latitude.toFixed(6);
+          const lng = position.coords.longitude.toFixed(6);
+          capturedLocation = `https://maps.google.com/?q=${lat},${lng}`;
+          document.getElementById("manual-location").value = capturedLocation;
+          status.innerHTML = `Location captured: <a href="${capturedLocation}" target="_blank" rel="noopener">Open map</a>`;
+        },
+        () => {
+          status.innerHTML = "Location permission was not allowed. Paste a Google Maps link manually.";
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    }
+    function toggleUpiNote() {
+      const selected = document.querySelector('input[name="payment-mode"]:checked')?.value;
+      document.getElementById("upi-note").classList.toggle("show", selected === "WhatsApp UPI");
+    }
+    function normalizeIndianPhone(value) {
+      const digits = String(value || "").replace(/\D/g, "");
+      if (digits.length === 10) return `91${digits}`;
+      if (digits.length === 12 && digits.startsWith("91")) return digits;
+      return digits;
+    }
+    function submitOrder(event) {
+      event.preventDefault();
+      if (!cart.length) {
+        showToast("Your cart is empty");
+        return;
+      }
+      const phone = normalizeIndianPhone(document.getElementById("customer-phone").value);
+      if (!/^91[6-9]\d{9}$/.test(phone)) {
+        showToast("Enter a valid Indian WhatsApp number");
+        return;
+      }
+      const pin = document.getElementById("customer-pincode").value.trim();
+      if (!/^\d{6}$/.test(pin)) {
+        showToast("Enter a valid 6 digit pincode");
+        return;
+      }
+      const totals = getCartTotals();
+      const order = {
+        id: `GCH-${Date.now().toString().slice(-8)}`,
+        createdAt: new Date().toLocaleString("en-IN"),
+        status: "Pending",
+        customer: {
+          name: document.getElementById("customer-name").value.trim(),
+          phone,
+          district: document.getElementById("customer-district").value,
+          block: document.getElementById("customer-block").value,
+          village: document.getElementById("customer-village").value.trim(),
+          pincode: pin,
+          address: document.getElementById("customer-address").value.trim(),
+          location: document.getElementById("manual-location").value.trim() || capturedLocation || "Not shared"
+        },
+        paymentMode: document.querySelector('input[name="payment-mode"]:checked')?.value || "Cash on Delivery",
+        items: cart.map(item => ({
+          id: item.id,
+          name: item.name,
+          size: item.size,
+          price: Number(item.price),
+          qty: Number(item.qty)
+        })),
+        total: totals.total
+      };
+      orders.unshift(order);
+      cart = [];
+      saveAll();
+      updateCartUI();
+      renderManagerOrders();
+      closeCheckout();
+      document.getElementById("checkout-form").reset();
+      capturedLocation = "";
+      toggleUpiNote();
+      initLocationSelectors();
+      const url = buildWhatsAppUrl(MANAGER_PHONE, buildManagerOrderMessage(order));
+      window.open(url, "_blank");
+      showToast("Order saved and WhatsApp opened");
+    }
+    function buildWhatsAppUrl(phone, message) {
+      return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    }
+    function buildManagerOrderMessage(order) {
+      const customerPhone = order.customer.phone;
+      const approveLink = buildWhatsAppUrl(customerPhone, buildCustomerStatusMessage(order, "Approved"));
+      const cancelLink = buildWhatsAppUrl(customerPhone, buildCustomerStatusMessage(order, "Cancelled"));
+      const itemLines = order.items.map(item => `- ${item.name} | Size: ${item.size || "Ask"} | Qty: ${item.qty} | Rs.${money(item.price * item.qty)}`).join("\n");
+      return [
+        "New order for Gangoli Clothe House",
+        "",
+        `Order ID: ${order.id}`,
+        `Date: ${order.createdAt}`,
+        `Customer: ${order.customer.name}`,
+        `WhatsApp: +${customerPhone}`,
+        "",
+        "Delivery Address:",
+        `${order.customer.address}`,
+        `${order.customer.village}, ${order.customer.block}, ${order.customer.district}`,
+        `Pincode: ${order.customer.pincode}`,
+        `Live Location: ${order.customer.location}`,
+        "",
+        "Items:",
+        itemLines,
+        "",
+        `Grand Total: Rs.${money(order.total)}`,
+        `Payment Mode: ${order.paymentMode}`,
+        order.paymentMode === "WhatsApp UPI" ? "UPI follow-up: customer will contact/send proof on +91 7404270500." : "Payment follow-up: Cash on delivery.",
+        "",
+        "Manager Actions:",
+        `Approve: ${approveLink}`,
+        `Cancel: ${cancelLink}`
+      ].join("\n");
+    }
+    function buildCustomerStatusMessage(order, status) {
+      const approved = status === "Approved";
+      return [
+        `Hello ${order.customer.name},`,
+        "",
+        approved
+          ? `Your Gangoli Clothe House order ${order.id} is approved.`
+          : `Your Gangoli Clothe House order ${order.id} has been cancelled.`,
+        approved ? `Total: Rs.${money(order.total)}` : "",
+        approved ? `Payment Mode: ${order.paymentMode}` : "",
+        approved && order.paymentMode === "WhatsApp UPI" ? "Please send payment screenshot on +91 7404270500 after UPI payment." : "",
+        approved ? "We will contact you for delivery confirmation." : "Please contact +91 7404270500 for help."
+      ].filter(Boolean).join("\n");
+    }
+    function loginManager() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      if (username === "admin" && password === "clothhouse@2026") {
+        document.getElementById("manager-panel").classList.remove("hidden");
+        document.getElementById("login-box").classList.add("hidden");
+        renderManagerProducts();
+        renderManagerOrders();
+        showToast("Manager panel unlocked");
+      } else {
+        document.getElementById("login-error").innerText = "Invalid credentials";
+      }
+    }
+    function switchManagerTab(tabName) {
+      document.querySelectorAll("[data-manager-tab]").forEach(button => {
+        button.classList.toggle("active", button.dataset.managerTab === tabName);
+      });
+      document.getElementById("inventory-tab").classList.toggle("hidden", tabName !== "inventory");
+      document.getElementById("orders-tab").classList.toggle("hidden", tabName !== "orders");
+      if (tabName === "orders") renderManagerOrders();
+    }
+    function addProduct() {
+      const name = document.getElementById("cloth-name").value.trim();
+      const price = Number(document.getElementById("cloth-price").value);
+      const category = document.getElementById("cloth-category").value;
+      const size = document.getElementById("cloth-size").value.trim();
+      const imgInput = document.getElementById("cloth-image");
+      if (!name || !price || !size || !imgInput.files[0]) {
+        showToast("Fill all product details");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        products.push({
+          id: Date.now(),
+          name,
+          price,
+          category,
+          size,
+          image: event.target.result
+        });
+        saveAll();
+        renderProducts();
+        document.getElementById("cloth-name").value = "";
+        document.getElementById("cloth-size").value = "";
+        document.getElementById("cloth-price").value = "";
+        document.getElementById("cloth-image").value = "";
+        showToast("Product added");
+      };
+      reader.readAsDataURL(imgInput.files[0]);
+    }
+    function renderManagerProducts() {
+      const div = document.getElementById("manager-products");
+      if (!div) return;
+      div.innerHTML = "";
+      products.forEach(product => {
+        div.innerHTML += `
+          <div class="inventory-item">
+            <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">
+            <div>
+              <strong>${escapeHTML(product.name)}</strong>
+              <p style="color:rgba(255,255,255,0.7); margin-top:4px;">${escapeHTML(categoryLabel(product.category))} | &#8377;${money(product.price)}</p>
+            </div>
+            <button class="btn btn-danger" type="button" onclick="deleteProduct(${Number(product.id)})">Delete</button>
+          </div>`;
+      });
+    }
+    function deleteProduct(id) {
+      products = products.filter(product => Number(product.id) !== Number(id));
+      cart = cart.filter(item => Number(item.id) !== Number(id));
+      saveAll();
+      renderProducts();
+      showToast("Product deleted");
+    }
+    function renderManagerOrders() {
+      const div = document.getElementById("manager-orders");
+      if (!div) return;
+      div.innerHTML = "";
+      if (!orders.length) {
+        div.innerHTML = `<div class="empty-section" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.76);">No customer orders yet.</div>`;
+        return;
+      }
+      orders.forEach(order => {
+        const items = order.items.map(item => `${escapeHTML(item.name)} x ${Number(item.qty)}`).join(", ");
+        const statusClass = order.status.toLowerCase();
+        div.innerHTML += `
+          <article class="order-card">
+            <div class="order-top">
+              <div>
+                <strong>${escapeHTML(order.id)} - ${escapeHTML(order.customer.name)}</strong>
+                <p>${escapeHTML(order.createdAt)} | &#8377;${money(order.total)} | ${escapeHTML(order.paymentMode)}</p>
+              </div>
+              <span class="status ${escapeHTML(statusClass)}">${escapeHTML(order.status)}</span>
+            </div>
+            <p>${items}</p>
+            <p>${escapeHTML(order.customer.village)}, ${escapeHTML(order.customer.block)}, ${escapeHTML(order.customer.district)} - ${escapeHTML(order.customer.pincode)}<br>${escapeHTML(order.customer.address)}<br>Location: ${escapeHTML(order.customer.location)}</p>
+            <div class="order-actions">
+              <button class="btn btn-success" type="button" onclick="updateOrderStatus('${escapeHTML(order.id)}', 'Approved')">Approve Order</button>
+              <button class="btn btn-danger" type="button" onclick="updateOrderStatus('${escapeHTML(order.id)}', 'Cancelled')">Cancel Order</button>
+              <button class="btn btn-gold" type="button" onclick="messageCustomer('${escapeHTML(order.id)}')">WhatsApp Customer</button>
+            </div>
+          </article>`;
+      });
+    }
+    function updateOrderStatus(orderId, status) {
+      const order = orders.find(item => item.id === orderId);
+      if (!order) return;
+      order.status = status;
+      saveAll();
+      renderManagerOrders();
+      window.open(buildWhatsAppUrl(order.customer.phone, buildCustomerStatusMessage(order, status)), "_blank");
+      showToast(`Order ${status.toLowerCase()}`);
+    }
+    function messageCustomer(orderId) {
+      const order = orders.find(item => item.id === orderId);
+      if (!order) return;
+      window.open(buildWhatsAppUrl(order.customer.phone, buildCustomerStatusMessage(order, order.status)), "_blank");
+    }
+    function clearCompletedOrders() {
+      orders = orders.filter(order => order.status === "Pending");
+      saveAll();
+      renderManagerOrders();
+      showToast("Closed orders cleared");
+    }
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    function initTiltCards() {
+      document.querySelectorAll("[data-tilt-card]").forEach(card => {
+        if (card.dataset.tiltReady) return;
+        card.dataset.tiltReady = "true";
+        card.addEventListener("mousemove", event => {
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 8;
+          const rotateX = ((0.5 - y / rect.height)) * 8;
+          card.style.transform = `translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+    function initMotion() {
+      const hero = document.querySelector(".hero");
+      const scene = document.getElementById("hero-scene");
+      window.addEventListener("scroll", () => {
+        if (hero) hero.style.setProperty("--parallax", `${window.scrollY * 0.16}px`);
+      }, { passive: true });
+      window.addEventListener("mousemove", event => {
+        if (!scene || window.innerWidth < 900) return;
+        const x = (event.clientX / window.innerWidth - 0.5) * 18;
+        const y = (event.clientY / window.innerHeight - 0.5) * 18;
+        scene.style.transform = `rotateX(${-y * 0.18}deg) rotateY(${x * 0.18}deg)`;
+      }, { passive: true });
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("is-visible");
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    }
+    function revealVisible() {
+      document.querySelectorAll(".reveal").forEach(element => {
+        const rect = element.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) element.classList.add("is-visible");
+      });
+    }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        toggleCart(false);
+        closeCheckout();
+      }
+    });
+    initLocationSelectors();
+    toggleUpiNote();
+    initMotion();
+    renderProducts();
+    renderManagerOrders();
+    function addProduct() {
+  const name = document.getElementById("cloth-name").value.trim();
+  const price = Number(document.getElementById("cloth-price").value);
+  const category = document.getElementById("cloth-category").value;
+  const size = document.getElementById("cloth-size").value.trim();
+  const imgInput = document.getElementById("cloth-image");
+
+  if (!name || !price || !size || !imgInput.files[0]) {
+    showToast("Fill all product details");
+    return;
+  }
+
+  const file = imgInput.files[0];
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    // Create an image object to read the dimensions
+    const img = new Image();
+    img.onload = function() {
+      // 1. Create a canvas to resize the image
+      const canvas = document.createElement("canvas");
+      const MAX_WIDTH = 500; // Resize to a max 500px width to save space
+      const scaleSize = MAX_WIDTH / img.width;
+
+      // Only scale down if the image is larger than MAX_WIDTH
+      if (scaleSize < 1) {
+        canvas.width = MAX_WIDTH;
+        canvas.height = img.height * scaleSize;
+      } else {
+        canvas.width = img.width;
+        canvas.height = img.height;
+      }
+
+      // Draw and compress the image
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      // 2. Compress the image to JPEG format (0.7 quality ratio)
+      const compressedImage = canvas.toDataURL("image/jpeg", 0.7);
+
+      // 3. Save the new product
+      products.push({
+        id: Date.now(),
+        name,
+        price,
+        category,
+        size,
+        image: compressedImage
+      });
+
+      try {
+        saveAll();
+        renderProducts();
+        document.getElementById("cloth-name").value = "";
+        document.getElementById("cloth-size").value = "";
+        document.getElementById("cloth-price").value = "";
+        document.getElementById("cloth-image").value = "";
+        showToast("Product added successfully");
+      } catch (error) {
+        showToast("Error: Image is still too large");
+        products.pop(); // Remove the item if storage is full so it doesn't break the app
+      }
+    };
+    img.src = event.target.result;
+  };
+  
+  reader.readAsDataURL(file);
+}
+function saveAll() {
+  try {
+    localStorage.setItem(PRODUCT_KEY, JSON.stringify(products));
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
+  } catch (error) {
+    console.error("Storage failed:", error);
+    showToast("Error: Browser storage is full!");
+    throw error; // This passes the error up so addProduct can catch it
+  }
+}
+  </script>
+</body>
+</html>
